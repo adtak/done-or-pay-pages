@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Done or Pay — 失敗するたび、開発者が儲かる。</title>
+  <meta name="description" content="シンプルな習慣化アプリ。達成・失敗を自分で記録し、失敗ぶんは週末にまとめて請求されます。払うかは自由ですが、未払いはアプリの履歴に残り続けます。">
+  <link rel="canonical" href="https://adtak.github.io/done-or-pay-pages/ja/">
+  <link rel="alternate" hreflang="en" href="https://adtak.github.io/done-or-pay-pages/">
+  <link rel="alternate" hreflang="ja" href="https://adtak.github.io/done-or-pay-pages/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://adtak.github.io/done-or-pay-pages/">
+  <link rel="icon" type="image/png" href="../icon.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        borderRadius: { DEFAULT: '0', none: '0' },
+        extend: {
+          colors: {
+            brand: { yellow: '#fedf00', red: '#b8003f', green: '#006944' },
+            bg: '#f6f6f6',
+            ink: '#000000',
+            muted: '#5b5b5b',
+          },
+          boxShadow: {
+            neo: '6px 6px 0 0 #000',
+            neoMd: '4px 4px 0 0 #000',
+          },
+          fontFamily: {
+            display: ['Lexend', 'sans-serif'],
+            body: ['"Work Sans"', 'sans-serif'],
+            label: ['"Space Grotesk"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@900&family=Work+Sans:wght@600;700&family=Space+Grotesk:wght@700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Work Sans', 'Noto Sans JP', sans-serif; }
+    .display { font-family: 'Lexend', 'Noto Sans JP', sans-serif; font-weight: 900; }
+    .display-en { text-transform: uppercase; letter-spacing: -0.02em; }
+    .label { font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif; font-weight: 700; }
+    .label-en { text-transform: uppercase; }
+    .neo-border { border: 4px solid #000; }
+    .neo-border-thin { border: 2px solid #000; }
+  </style>
+</head>
+
+<body class="bg-bg font-body text-ink antialiased">
+
+  <!-- Top nav -->
+  <nav class="bg-brand-yellow border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <span class="display display-en text-xl md:text-2xl text-ink">Done or Pay</span>
+      <a href="../" class="label label-en text-sm text-ink hover:underline" aria-label="Switch to English">EN</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-brand-yellow border-b-4 border-ink relative overflow-hidden">
+    <div aria-hidden="true" class="hidden lg:block absolute pointer-events-none select-none display display-en text-ink leading-none -right-[4vw] top-1/2 -translate-y-1/2" style="font-size: clamp(220px, 24vw, 420px);">
+      $
+    </div>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 relative">
+      <div class="md:max-w-3xl">
+        <h1 class="display text-4xl md:text-6xl leading-[1.1] text-ink">
+          失敗するたび、<br>開発者が儲かる。
+        </h1>
+        <p class="mt-8 text-base md:text-lg leading-relaxed text-ink max-w-xl">
+          シンプルな習慣化アプリ。<br>ただし、日々の習慣を行わないたびに罰金が貯まります。<br>払うかどうかはあなたの自由です！
+        </p>
+        <div class="mt-10">
+          <span class="display display-en inline-block bg-ink text-brand-yellow px-6 py-4 text-lg md:text-xl shadow-neo neo-border">
+            Coming to the App Store
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The premise -->
+  <section class="border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="display display-en text-3xl md:text-4xl text-ink">How penalties work</h2>
+      <p class="mt-4 label label-en text-sm text-muted">罰金の仕組み</p>
+      <div class="mt-8 space-y-5 text-base md:text-lg leading-relaxed text-ink">
+        <p class="max-w-5xl">日々の習慣を行わなかった、もしくは報告せずに放置すると、その週の罰金が積み上がります。<br>週末に合計額を(任意で)開発者に支払います。</p>
+        <p class="max-w-5xl">罰金の単価は目標作成時に選びます: 1 回の失敗あたり $0.50 / $1 / $3 / $5 のいずれかです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The bargain -->
+  <section class="bg-brand-yellow border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="display display-en text-3xl md:text-4xl text-ink">How to use it</h2>
+      <p class="mt-4 label label-en text-sm text-muted">使い方</p>
+      <p class="mt-6 max-w-5xl text-base md:text-lg leading-relaxed text-ink">目標を決めたら、その目標への本気度に合わせて罰金単価を選びます。<br>毎日(または毎週)達成・失敗を申告し、罰金は週末にまとめて支払います。</p>
+
+      <div class="mt-10 space-y-6">
+        <div class="bg-white neo-border shadow-neo p-6 md:p-8 md:mr-72 lg:mr-[36rem] flex items-center gap-6">
+          <p class="display display-en text-3xl text-ink shrink-0">$0.50</p>
+          <p class="text-base leading-relaxed text-ink">お試しの目標に。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neo p-6 md:p-8 md:mr-48 lg:mr-96 flex items-center gap-6">
+          <p class="display display-en text-3xl text-ink shrink-0">$1</p>
+          <p class="text-base leading-relaxed text-ink">日常の習慣に。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neo p-6 md:p-8 md:mr-24 lg:mr-48 flex items-center gap-6">
+          <p class="display display-en text-3xl text-ink shrink-0">$3</p>
+          <p class="text-base leading-relaxed text-ink">本気で身につけたい習慣に。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neo p-6 md:p-8 flex items-center gap-6">
+          <p class="display display-en text-3xl text-ink shrink-0">$5</p>
+          <p class="text-base leading-relaxed text-ink">絶対に逃したくない目標に。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The bill -->
+  <section class="bg-brand-red border-b-4 border-ink text-bg">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="display display-en text-3xl md:text-4xl">Settlement window</h2>
+      <p class="mt-4 label label-en text-sm">精算期間</p>
+
+      <div class="mt-10 grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <div class="md:col-span-7 space-y-5 text-base md:text-lg leading-relaxed">
+          <p>毎週日曜がその週の終わりです。次の日曜までの 1 週間が、前の週の罰金を精算するチャンスです。</p>
+          <p>期間内に払わなかった場合、<strong>罰金はアプリの履歴に残り続けます</strong>。あとから精算することはできません。</p>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="bg-white neo-border shadow-neo p-6 md:p-8 text-ink">
+            <div class="flex items-baseline justify-between border-b-2 border-ink pb-4">
+              <span class="label label-en text-base">DONE OR PAY</span>
+              <span class="label label-en text-xs text-muted">WK 18 BILL</span>
+            </div>
+
+            <div class="mt-6 space-y-3 label text-sm">
+              <div class="flex items-baseline gap-2">
+                <span>失敗</span>
+                <span class="flex-1 border-b border-dotted border-ink/40 mb-1"></span>
+                <span>× 3</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span>罰金単価</span>
+                <span class="flex-1 border-b border-dotted border-ink/40 mb-1"></span>
+                <span>$5.00</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t-4 border-ink flex items-baseline gap-2">
+              <span class="label text-base">合計</span>
+              <span class="flex-1"></span>
+              <span class="display display-en text-2xl">$15.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 border-4 border-bg p-5 md:p-6 flex items-center justify-between gap-4">
+        <span class="label text-xs md:text-sm">累積未払い</span>
+        <span class="display display-en text-3xl md:text-4xl">$48.00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What this isn't -->
+  <section class="border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="display display-en text-3xl md:text-4xl text-ink">This app's features</h2>
+      <p class="mt-4 label label-en text-sm text-muted">このアプリの機能</p>
+
+      <ul class="mt-8">
+        <li class="py-4 border-b-[3px] border-ink text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">連続記録(streaks)</span></li>
+        <li class="py-4 border-b-[3px] border-ink text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">友達・ランキング・ソーシャル機能</span></li>
+        <li class="py-4 border-b-[3px] border-ink text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">カテゴリ・タグ・フォルダ</span></li>
+        <li class="py-4 border-b-[3px] border-ink text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">テーマ・色のカスタマイズ</span></li>
+        <li class="py-4 border-b-[3px] border-ink text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">HealthKit / Calendar 等の自動検知</span></li>
+        <li class="py-4 text-lg md:text-xl"><span style="text-decoration: line-through; text-decoration-thickness: 3px;">統計・グラフ・月次レポート</span></li>
+      </ul>
+
+      <p class="mt-8 max-w-3xl text-base md:text-lg leading-relaxed text-ink">習慣化したい目標を設定し、日々それを記録する。シンプルな習慣化アプリです。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="display display-en text-3xl md:text-4xl text-ink">Questions</h2>
+      <p class="mt-4 label label-en text-sm text-muted">Q&amp;A</p>
+
+      <div class="mt-10 space-y-6">
+        <div class="bg-white neo-border shadow-neoMd p-6">
+          <p class="font-body font-bold text-lg text-ink">週ごとの請求はどう計算されますか?</p>
+          <p class="mt-3 text-base leading-relaxed text-ink">その週の失敗回数に罰金単価をかけて合計します。これをアプリ内課金で支払います。週ごとに精算する仕組みなので、一部だけの支払いはできません。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neoMd p-6">
+          <p class="font-body font-bold text-lg text-ink">報告し忘れたらどうなりますか?</p>
+          <p class="mt-3 text-base leading-relaxed text-ink">報告し忘れたものは、週の精算時に失敗として扱います。直前の 1 週間(ただし精算前)に限り、報告可能です。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neoMd p-6">
+          <p class="font-body font-bold text-lg text-ink">過去の記録は編集できますか?</p>
+          <p class="mt-3 text-base leading-relaxed text-ink">直前の 1 週間(ただし精算前)に限り、編集できます。一度精算するとロックされ、編集できなくなります。精算期限を過ぎた週も同様にロックされ、未払いとしてアプリの履歴に残り続けます。</p>
+        </div>
+        <div class="bg-white neo-border shadow-neoMd p-6">
+          <p class="font-body font-bold text-lg text-ink">罰金はなぜ寄付ではなく開発者に行くのですか?</p>
+          <p class="mt-3 text-base leading-relaxed text-ink">「ユーザーの習慣化が上手くいかないほど開発者が儲かる」という構造自体が面白いと感じて作ったアプリだからです 💸</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-brand-yellow">
+    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div>
+        <span class="display display-en text-2xl">Done or Pay</span>
+        <p class="mt-2 text-sm leading-relaxed text-brand-yellow/80">失敗するたび、開発者が儲かる。</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../" class="label label-en text-sm hover:underline" aria-label="Switch to English">EN</a>
+        <span class="label label-en text-sm opacity-70">JA</span>
+      </div>
+    </div>
+    <div class="border-t-2 border-brand-yellow/30">
+      <div class="max-w-6xl mx-auto px-6 py-4 text-xs text-brand-yellow/60">
+        &copy; 2026 Takeyuki Adachi
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
